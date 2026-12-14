@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Drift · Solana scanner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f8;color:#162932;font:14px Arial,sans-serif}main,header{max-width:1130px;margin:auto;padding:0 24px}nav,section{background:white;border-bottom:1px solid #dde5e7}header,.row,.brand,.venue{display:flex;align-items:center;gap:12px}header{height:74px}.brand{font-weight:700;font-size:22px;letter-spacing:-1px;margin-right:32px}button{cursor:pointer;border:0;background:none;color:#59707a;font:600 14px Arial;padding:12px}header button{height:100%;border-bottom:3px solid transparent}button.active{color:#00795e;border-color:#009c79}.right{margin-left:auto}.pill{display:inline-flex;align-items:center;gap:8px;border-radius:25px;padding:7px 12px;background:#edf2f4;font-size:12px;font-weight:bold}h1{font-size:34px;letter-spacing:-1.4px;margin:0 0 8px}p,small{color:#637780;line-height:1.6;margin:0}.intro{margin:38px 0 24px}.outline{border:1px solid #d4dfe1;background:white;border-radius:9px;color:#253c44}.hero{position:relative;overflow:hidden;background:#0b3335;color:white;border-radius:17px;padding:28px 32px}.hero svg{position:absolute;right:0;top:0;height:100%;width:42%}.hero div{position:relative}.hero p{color:#bed7d4}.hero strong{font-size:46px;display:block;margin:9px 0}.label,th{font:600 11px Arial;letter-spacing:1.3px;text-transform:uppercase}.label{color:#7befc9}.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0 26px;gap:16px}section{border:1px solid #dfe6e8;border-radius:14px;overflow:hidden}.metrics section{padding:20px 24px}.metrics b{font-size:25px;display:block;margin-top:10px;letter-spacing:-.6px}h2{font-size:18px;letter-spacing:-.5px;margin:0}.top{padding:20px 24px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left}td,th{padding:15px 24px;border-top:1px solid #e8edef}th{background:#f8fafb;color:#647982;font-size:10px}td{font-variant-numeric:tabular-nums}.venue{font-weight:600}.venue b{width:26px;height:26px;text-align:center;line-height:26px;color:white;border-radius:50%;background:linear-gradient(140deg,#13cdd2,#6731ce)}.Orca b{background:#182438;color:#ffdf46}.Meteora b{background:linear-gradient(135deg,#ffad49,#d83170)}.good{color:#007b5e;background:#def8ee}footer{padding:20px 0 36px;color:#60757e}dialog{border:0;border-radius:16px;max-width:min(450px,90vw);padding:28px}dialog::backdrop{background:#10283480}dialog p{margin:16px 0}select{background:white;border:1px solid #dae2e5;border-radius:7px;padding:8px;color:inherit}
+@media(max-width:720px){header{gap:2px}.brand{font-size:0;margin:0;gap:0}header button{padding:6px;font-size:13px}header .pill{display:none}main,header{padding:0 12px}h1{font-size:25px}.hero{padding:22px}.hero svg{opacity:.38}.metrics{gap:6px}.metrics section{padding:14px 8px}.metrics b{font-size:17px}.metrics p{font-size:12px}.top,td,th{padding:14px}.intro{margin:24px 0 18px}}
+</style>
+<nav><header><div class="brand"><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#063f3d"/><path d="M6 23L15 9H21L12 23ZM15 23L24 9L28 15L22 23Z" fill="#6ff2bf"/></svg>Drift</div>
+<button class="active">Scanner</button><button>Daily history</button><button>Signals</button><span class="pill right">◈ &nbsp; Solana</span></header></nav>
+<main><div class="row intro"><div><h1>Arbitrage scanner</h1><p>USDC → SOL → USDC &nbsp; · &nbsp; Read-only research</p></div><button class="outline right" onclick="document.querySelector('dialog').showModal()">Scan settings</button></div>
+<div class="hero"><svg viewBox="0 0 430 190" preserveAspectRatio="xMidYMid slice"><defs><pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#68fbd7" opacity=".25"/></pattern><linearGradient id="beam" x2=".3" y2=".9"><stop stop-color="#0b3335" stop-opacity="0"/><stop offset="1" stop-color="#48efbb" stop-opacity=".7"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#dots)"/><g transform="translate(238 112)" fill="none" stroke="#48cdb6" stroke-opacity=".35"><circle r="34"/><circle r="66"/><circle r="98"/><circle r="130"/><circle r="162"/><path d="M-180 0H180M0 -140V140M-120 -120L120 120M120 -120L-120 120"/><path d="M0 0L32 -159A162 162 0 0 1 146 -70Z" fill="url(#beam)" stroke="none"/><path d="M0 0L146 -70" stroke="#83ffdb" stroke-opacity="1" stroke-width="2"/><g fill="#91ffdb"><circle r="5"/><circle cx="80" cy="-55" r="4"/><circle cx="-62" cy="23" r="3"/><circle cx="-84" cy="-64" r="3"/></g></g></svg>
+<div><span class="label">Net-positive signals · Today UTC</span><strong id="count">—</strong><p id="status">Checking quote access…</p></div></div>
+<div class="metrics"><section><p>Trade size</p><b>10 USDC</b></section><section><p>Valid scans today</p><b id="valid">—</b></section><section><p>Best net today</p><b id="best">—</b></section></div>
+<section><div class="row top"><h2 id="title">DEX routes</h2><select class="right" aria-label="Buy exchange"><option>All venues</option><option>Raydium</option><option>Orca</option><option>Meteora</option></select></div><div class="scroll"><table></table></div></section>
+<footer>Estimated returns only. No wallet connected or trades submitted.</footer></main>
+<dialog><h2>Scan settings</h2><p>Each scan spends 10 USDC on SOL and sells the minimum SOL output on a different DEX. Jupiter quotes include pool fees and price impact.</p><p>We allow 0.10% slippage per leg and deduct 0.02 USDC for estimated network and priority fees. Actual costs may differ.</p><p>Two consecutive positive scans on distinct slots within 60 seconds count as one signal. A loss, error or longer gap resets the streak. Routes are sampled in rotation.</p><button class="outline" onclick="this.parentElement.close()">Close</button></dialog>
+<script>
+const $=s=>document.querySelector(s),buttons=document.querySelectorAll('header button'),filter=$('select')
+let tab=0,data
+const money=n=>n==null?'—':(n/1e6).toFixed(6)+' USDC'
+const venue=n=>'<div class="venue '+n+'"><b>'+n[0]+'</b>'+n+'</div>'
+const stamp=t=>new Date(t*1000).toISOString().slice(0,19).replace('T',' ')
+buttons.forEach((b,i)=>b.onclick=()=>{tab=i;buttons.forEach(x=>x.classList.toggle('active',x===b));render()})
+filter.onchange=render
+function render(){
+ if(!data)return
+ const [day,n,tries,hits,peak]=data.days[0]
+ const fresh=t=>t && Date.now()/1000-t<60
+ const live=data.routes.filter(r=>fresh(r[2])&&r[3]!=null).length
+ $('#count').textContent=n?hits:'—'
+ $('#valid').textContent=n+' / '+tries
+ $('#best').textContent=money(peak)
+ $('#status').textContent=!data.configured?'Waiting for Jupiter API key · No live collection':live?live+' of 6 routes recently quoted · '+day:'No recent valid quotes · Check feed access'
+ filter.hidden=tab!==0
+ $('#title').textContent=['DEX routes','Daily history · UTC','Latest signals · UTC'][tab]
+ let heads=['Buy SOL','Sell SOL','Net estimate','Checked UTC','Status']
+ let rows=data.routes.filter(r=>!filter.selectedIndex||r[0]===filter.value).map(([a,b,t,v,e,s])=>[venue(a),venue(b),money(v),t?stamp(t).slice(11):'—','<span class="pill '+(fresh(t)&&s>=2?'good':'')+'">'+(!t?'Waiting':!fresh(t)?'Stale':e|| (s>=2?'Confirmed quote':s?'Rechecking':'Below costs'))+'</span>'])
+ if(tab===1){heads=['Date','Valid / attempts','Hours sampled','Signals','Best net'];rows=data.days.map(([d,v,a,h,p,k])=>[d,v+' / '+a,k+' / 24',v?h:'—',money(p)])}
+ if(tab===2){heads=['Detected','Buy SOL','Sell SOL','Net estimate'];rows=data.events.map(([t,i,v])=>[stamp(t),...data.routes[i].slice(0,2).map(venue),money(v)])}
+ $('table').innerHTML='<tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+(rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="5">No confirmed signals recorded.</td></tr>')
+}
+async function refresh(){try{data=await (await fetch('/api')).json();render()}catch{$('#status').textContent='Scanner disconnected · Data may be stale'}setTimeout(refresh,5000)}
+refresh()
+</script></html>
